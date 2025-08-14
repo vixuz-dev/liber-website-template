@@ -1,0 +1,41 @@
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 90px;
+  aspect-ratio: 1;
+  display: grid;
+}
+.loader::before,
+.loader::after {
+  content: "";
+  grid-area: 1/1;
+  --c: no-repeat radial-gradient(farthest-side, #f77676 82%, #0000);
+  background: var(--c) 50% 0, var(--c) 50% 100%, var(--c) 100% 50%,
+    var(--c) 0 50%;
+  background-size: 20px 20px;
+  animation: l12 1s infinite;
+}
+.loader::before {
+  margin: 4px;
+  filter: hue-rotate(45deg);
+  background-size: 14px 14px;
+  animation-timing-function: linear;
+}
+
+@keyframes l12 {
+  100% {
+    transform: rotate(0.5turn);
+  }
+}
+/* Media queries for different device sizes */
+@media (max-width: 600px) {
+  .loader {
+    width: 80px;
+  }
+  .loader::before,
+  .loader::after {
+    background-size: 14px 14px;
+  }
+  .loader::before {
+    background-size: 10px 10px;
+  }
+}
